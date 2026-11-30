@@ -8,7 +8,8 @@ With Swap Navigation, you can navigate between screens by swiping in four direct
 - Navigate between screens using swipe gestures.
 - Support for four navigation directions.
 - Enable horizontal or vertical gestures independently.
-- Choose between `push` and `pushReplacement` navigation.
+- Choose between `push` and `pushReplacement` navigation global.
+- Choose between `push` and `pushReplacement` navigation for individual directions.
 - Customize the default fallback screen.
 - Replace the default navigation UI with your own widget.
 - Customize the appearance of the default navigation UI.
@@ -34,20 +35,20 @@ flutter pub get
 Import the package:
 
 ```dart
-import 'package:swap_navigation/swap_detector.dart';
+import 'package:swap_navigation/swap_navigation.dart';
 ```
 
 ### Basic Example
 
-Wrap your widget with `NavigationDetector` and define the destination screens using `Screen`.
+Wrap your widget with `SwapNavigation` and define the destination screens using `Screen`.
 
 ```dart
-NavigationDetector(
-  screens: Screen(
-    upScreen: const UpScreen(),
-    rightScreen: const RightScreen(),
-    bottomScreen: const BottomScreen(),
-    leftScreen: const LeftScreen(),
+SwapNavigation(
+  screens: const Screen(
+    upScreen: UpScreen(),
+    rightScreen: RightScreen(),
+    bottomScreen: BottomScreen(),
+    leftScreen: LeftScreen(),
   ),
 )
 ```
@@ -70,7 +71,7 @@ You can restrict navigation to horizontal or vertical gestures.
 **Horizontal gestures only:**
 
 ```dart
-NavigationDetector(
+SwapNavigation(
   screens: screens,
   justHorizontal: true,
 )
@@ -79,7 +80,7 @@ NavigationDetector(
 **Vertical gestures only:**
 
 ```dart
-NavigationDetector(
+SwapNavigation(
   screens: screens,
   justVertical: true,
 )
@@ -92,9 +93,9 @@ By default, both horizontal and vertical gestures are enabled.
 Choose how the destination screen is added to the navigation stack.
 
 ```dart
-NavigationDetector(
+SwapNavigation(
   screens: screens,
-  type: NavType.push,
+  defaultNavType: NavType.push,
 )
 ```
 
@@ -110,9 +111,9 @@ The default value is `NavType.push`.
 You can provide a custom fallback screen that will be displayed whenever a destination screen is not defined.
 
 ```dart
-NavigationDetector(
-  screens: Screen(
-    leftScreen: const LeftScreen(),
+SwapNavigation(
+  screens: const Screen(
+    leftScreen: LeftScreen(),
   ),
   customDefaultScreen: const MyDefaultScreen(),
 )
@@ -125,7 +126,7 @@ If neither a destination screen nor a custom fallback screen is provided, the pa
 You can replace the default navigation UI with any widget of your choice.
 
 ```dart
-NavigationDetector(
+SwapNavigation(
   screens: screens,
   customChild: const MyCustomWidget(),
 )
@@ -138,13 +139,13 @@ When `customChild` is provided, the default UI customization parameters are igno
 If you prefer using the built-in `NavigationUI`, you can customize its appearance:
 
 ```dart
-NavigationDetector(
+SwapNavigation(
   screens: screens,
   height: 120,
   width: 120,
-  padding: const EdgeInsets.all(12),
-  borderRadius: BorderRadius.circular(16),
-  border: Border.all(color: Colors.blue),
+  padding: const .all(12),
+  borderRadius: const .all(.circular(16)),
+  border: .all(color: Colors.blue),
   borderColor: Colors.blue,
   backgroundColor: Colors.white,
 )

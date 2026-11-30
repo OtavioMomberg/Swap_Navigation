@@ -34,7 +34,10 @@ final class const NavigationRoutes._() {
         break;
       }
     }
-    return SlideTransition(position: animation.drive(tween), child: child);
+    return SlideTransition(
+      position: animation.drive(tween), 
+      child: child,
+    );
   }
 
   static Route<dynamic> getRoute({

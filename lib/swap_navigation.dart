@@ -2,37 +2,40 @@ import 'package:material_ui/material_ui.dart';
 import 'package:swap_navigation/src/core/export.dart';
 
 export 'package:swap_navigation/src/models/screen.dart';
+export 'package:swap_navigation/src/models/directions_nav_type.dart';
 
 /// A widget that detects horizontal and vertical swipe gestures
 /// to navigate between screens.
-///
-/// The destination screens are configured through [screens].
-/// Navigation can be customized using [type], [customDefaultScreen]
-/// and [customChild].
-///
-/// By default, [NavigationUI] is displayed as the child widget.
-/// You can customize its appearance or replace it entirely using
-/// [customChild].
-class const NavigationDetector({
+class const SwapNavigation({
+  /// The destination screens for each swipe direction.
   required final Screen screens,
+
+  /// If true, only horizontal navigation is allowed.
   final bool justHorizontal = false,
+
+  /// If true, only vertical navigation is allowed.
   final bool justVertical = false,
 
-  /// Defines how navigation should be performed.
+  /// Defines how navigation should be performed:
   /// - [NavType.push]: pushes the destination screen onto the navigation stack.
   /// - [NavType.pushReplacement]: replaces the current screen.
-  final NavType type = .push,
+  final NavType defaultNavType = .push,
+  
+  /// Defines how navigation should be performed for each screen.
+  final DirectionsNavType navTypes = const DirectionsNavType(
+    up: null,
+    right: null,
+    bottom: null,
+    left: null,
+  ),
 
-  /// Defines a custom fallback screen when a destination is not provided
-  /// in [screens].
-  /// If this parameter is `null`, [DefaultScreen] is displayed instead.
+  /// Defines a custom fallback screen when a destination is not provided in [screens].
   final Widget? customDefaultScreen,
 
   /// Replaces the default [NavigationUI] with a custom widget.
-  /// When provided, the appearance-related parameters of [NavigationUI]
-  /// are ignored.
   final Widget? customChild,
 
+  /// [NavigationUI] customization parameters.
   final double? height,
   final double? width,
   final EdgeInsets? padding,
@@ -55,7 +58,7 @@ class const NavigationDetector({
         if (velocity > 0) {
           _navigate(
             context: context,
-            type: type,
+            type: navTypes.left ?? defaultNavType,
             screen: screens.leftScreen,
             customDefaultScreen: customDefaultScreen,
             direction: .toLeft,
@@ -64,7 +67,7 @@ class const NavigationDetector({
         }
         _navigate(
           context: context,
-          type: type,
+          type: navTypes.right ?? defaultNavType,
           screen: screens.rightScreen,
           customDefaultScreen: customDefaultScreen,
           direction: .toRight,
@@ -80,7 +83,7 @@ class const NavigationDetector({
         if (velocity > 0) {
           _navigate(
             context: context,
-            type: type,
+            type: navTypes.up ?? defaultNavType,
             screen: screens.upScreen,
             customDefaultScreen: customDefaultScreen,
             direction: .toUp,
@@ -89,7 +92,7 @@ class const NavigationDetector({
         }
         _navigate(
           context: context,
-          type: type,
+          type: navTypes.bottom ?? defaultNavType,
           screen: screens.bottomScreen,
           customDefaultScreen: customDefaultScreen,
           direction: .toBottom,

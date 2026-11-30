@@ -6,7 +6,7 @@ class const DefaultScreen({super.key}) extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(),
       body: SizedBox.expand(
-        child: Center(
+        child: const Center(
           child: Text("Default Screen"),
         ),
       ),

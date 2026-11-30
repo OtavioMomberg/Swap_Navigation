@@ -1,3 +1,9 @@
+## 0.0.4
+
+- DirectionsNavType added;
+- API renamed from NavigationDetector to SwapNavigation;
+- Docs improved
+
 ## 0.0.3
 
 - Example folder name corrected
