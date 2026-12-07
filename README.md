@@ -40,11 +40,11 @@ import 'package:swap_navigation/swap_navigation.dart';
 
 ### Basic Example
 
-Wrap your widget with `SwapNavigation` and define the destination screens using `Screen`.
+Wrap your widget with `SwapNavigation` and define the destination screens using `Screens`.
 
 ```dart
 SwapNavigation(
-  screens: const Screen(
+  screens: const Screens(
     upScreen: UpScreen(),
     rightScreen: RightScreen(),
     bottomScreen: BottomScreen(),
@@ -112,7 +112,7 @@ You can provide a custom fallback screen that will be displayed whenever a desti
 
 ```dart
 SwapNavigation(
-  screens: const Screen(
+  screens: const Screens(
     leftScreen: LeftScreen(),
   ),
   customDefaultScreen: const MyDefaultScreen(),

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:swap_navigation/swap_navigation.dart';
-
 import 'screens/export.dart';
 
 void main() {
@@ -24,7 +23,7 @@ class const Home({super.key}) extends StatelessWidget {
         child: const SafeArea(
           child: Center(
             child: SwapNavigation(
-              screens: Screen(
+              screens: Screens(
                 upScreen: UpScreen(),
                 rightScreen: RightScreen(),
                 bottomScreen: BottomScreen(),

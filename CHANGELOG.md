@@ -1,3 +1,8 @@
+## 0.0.5
+
+- Movements detection system improved;
+- Screen object renamed to Screens 
+
 ## 0.0.4
 
 - DirectionsNavType added;

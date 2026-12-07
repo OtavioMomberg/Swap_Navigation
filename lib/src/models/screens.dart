@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-final class const Screen({
+final class const Screens({
   final Widget? upScreen,
   final Widget? rightScreen,
   final Widget? bottomScreen,
